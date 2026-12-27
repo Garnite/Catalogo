@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GARNITE STORE — Catálogo Editorial de Camisetas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            offwhite: '#FAF8F5',
+            garnet: '#2E4A36',
+            garnetDark: '#1F3325',
+            gold: '#C69C53',
+            graphite: '#1F2421',
+            sand: '#EFEAE2'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Estilo editorial suave e interações refinadas */
+    body {
+      background-color: #FAF8F5;
+      color: #1F2421;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .product-card:hover .product-img {
+      transform: scale(1.035);
+    }
+    .product-img {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .zoom-active {
+      transform: scale(1.75);
+      cursor: zoom-out;
+    }
+    /* Scrollbar discreta */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(46, 74, 54, 0.25);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-garnet selection:text-offwhite">
+
+  <!-- Cabeçalho Editorial (Público / Compradores) -->
+  <header class="sticky top-0 z-40 bg-offwhite/95 backdrop-blur border-b border-graphite/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <!-- Logo GARNITE STORE -->
+        <a href="#" class="flex items-center gap-3 group w-fit">
+          <div class="w-10 h-10 rounded-full border border-garnet/30 flex items-center justify-center bg-white shadow-sm">
+            <svg class="w-5 h-5 text-garnet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 3C7.5 7.5 6 11.5 6 15a6 6 0 0 0 12 0c0-3.5-1.5-7.5-6-12Z" />
+              <path d="M12 7v14" />
+              <path d="M12 13l-3-2.5" />
+              <path d="M12 16l3-2.5" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif text-2xl tracking-[0.18em] text-garnet font-semibold block leading-none">GARNITE</span>
+            <span class="text-[10px] tracking-[0.35em] text-gold uppercase font-medium">Store • Bordados &amp; Estampas</span>
+          </div>
+        </a>
+
+        <!-- Busca Rápida -->
+        <div class="flex flex-1 md:max-w-md items-center gap-2.5">
+          <div class="relative flex-1">
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Buscar por estampa, cor ou posição..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-graphite/15 text-sm text-graphite placeholder:text-graphite/45 focus:outline-none focus:border-garnet transition"
+            />
+            <svg class="w-4 h-4 text-graphite/45 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtros por Categoria + Contador -->
+      <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <nav id="categoryFilters" class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0" aria-label="Categorias">
+          <!-- Gerado via JS -->
+        </nav>
+        <div class="flex items-center gap-3 text-xs text-graphite/70 shrink-0">
+          <span id="itemCounter" class="font-medium text-garnet">Mostrando peças</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Editorial Compacto -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6">
+    <div class="rounded-3xl bg-white border border-graphite/10 p-6 sm:p-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 shadow-sm">
+      <div class="max-w-2xl">
+        <p class="text-xs uppercase tracking-[0.28em] text-gold font-medium mb-2">Coleção Botânica &amp; Autoral</p>
+        <h1 class="font-serif text-3xl sm:text-5xl text-graphite font-semibold leading-tight">
+          Camisetas com bordados delicados e estampas que contam histórias.
+        </h1>
+        <p class="mt-3 text-sm sm:text-base text-graphite/70 leading-relaxed">
+          Malha encorpada em algodão, acabamento editorial e atendimento direto pelo WhatsApp. Selecione o tamanho, confira os detalhes em zoom e faça seu pedido.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="px-4 py-3 rounded-2xl bg-offwhite border border-graphite/10">
+          <span class="block text-[11px] uppercase tracking-wider text-graphite/55">Modelos</span>
+          <span id="statCatalogCount" class="font-serif text-2xl text-garnet font-semibold">49</span>
+        </div>
+        <div class="px-4 py-3 rounded-2xl bg-offwhite border border-graphite/10">
+          <span class="block text-[11px] uppercase tracking-wider text-graphite/55">Tamanhos</span>
+          <span class="text-sm font-medium text-graphite">P • M • G • GG</span>
+        </div>
+        <div class="px-4 py-3 rounded-2xl bg-offwhite border border-graphite/10">
+          <span class="block text-[11px] uppercase tracking-wider text-graphite/55">Cores Base</span>
+          <span class="text-sm font-medium text-graphite">Branca • Off-White • Preta</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grade de Produtos -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 flex-1 w-full">
+    <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Cards gerados via JS -->
+    </div>
+
+    <!-- Controles de Carregamento Progressivo -->
+    <div id="paginationControls" class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 hidden">
+      <button id="loadMoreBtn" class="px-6 py-3 rounded-full bg-garnet text-offwhite text-sm font-medium hover:bg-garnetDark transition cursor-pointer">
+        Carregar mais camisetas
+      </button>
+      <button id="showAllBtn" class="px-6 py-3 rounded-full bg-white border border-graphite/20 text-graphite text-sm font-medium hover:border-garnet transition cursor-pointer">
+        Exibir tudo
+      </button>
+    </div>
+
+    <!-- Estado Vazio -->
+    <div id="emptyState" class="hidden rounded-3xl bg-white border border-dashed border-graphite/20 p-12 text-center mt-6">
+      <p class="font-serif text-2xl text-garnet mb-2">Nenhuma camiseta encontrada</p>
+      <p class="text-sm text-graphite/65 mb-5">Tente limpar a busca ou trocar de categoria.</p>
+      <button id="resetFiltersBtn" class="px-5 py-2.5 rounded-full bg-garnet text-offwhite text-sm font-medium hover:bg-garnetDark transition cursor-pointer">
+        Limpar filtros
+      </button>
+    </div>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="bg-graphite text-offwhite/85 pt-10 pb-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+        <div>
+          <p class="font-serif text-2xl tracking-[0.18em] text-offwhite font-semibold">GARNITE STORE</p>
+          <p class="text-sm text-offwhite/65 mt-1">
+            Camisetas bordadas e estampadas com atendimento personalizado via WhatsApp.
+          </p>
+        </div>
+        <a
+          href="https://wa.me/5547996412732?text=Ol%C3%A1!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20cat%C3%A1logo%20da%20GARNITE%20STORE."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-5 py-2.5 rounded-full bg-gold text-graphite text-sm font-medium hover:opacity-90 transition w-fit"
+        >
+          Falar no WhatsApp (+55 47 99641-2732)
+        </a>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-offwhite/55">
+        <span>© <span id="yearNow"></span> GARNITE STORE — Todos os direitos reservados.</span>
+        <span>Atendimento: <strong class="text-offwhite">+55 47 99641-2732</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Visualização Ampliada / Detalhes com Zoom -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden bg-graphite/75 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true">
+    <div class="max-w-4xl mx-auto my-6 bg-offwhite rounded-3xl border border-graphite/10 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-white border-b border-graphite/10 flex items-center justify-between gap-4">
+        <div>
+          <span id="modalCategory" class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold"></span>
+          <h2 id="modalTitle" class="font-serif text-2xl sm:text-3xl text-garnet font-semibold leading-tight"></h2>
+        </div>
+        <button id="closeDetailModal" class="w-10 h-10 rounded-full bg-offwhite text-graphite flex items-center justify-center hover:bg-sand transition cursor-pointer" aria-label="Fechar detalhes">
+          ✕
+        </button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
+        <div class="relative aspect-[3/4] rounded-2xl bg-sand overflow-hidden border border-graphite/10">
+          <img id="modalImg" src="" alt="" class="product-img w-full h-full object-cover cursor-zoom-in" />
+          <button id="toggleZoomBtn" type="button" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-offwhite/90 text-graphite text-xs font-medium shadow hover:bg-white transition cursor-pointer">
+            Zoom
+          </button>
+        </div>
+        <div class="flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="flex items-baseline justify-between gap-3">
+              <span id="modalPrice" class="font-serif text-3xl text-garnet font-semibold"></span>
+              <span id="modalFile" class="text-xs text-graphite/55 font-mono"></span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-sm">
+              <div class="p-3 rounded-2xl bg-white border border-graphite/10">
+                <span class="block text-[11px] uppercase tracking-wider text-graphite/55">Cor Base</span>
+                <span id="modalColor" class="font-medium text-graphite"></span>
+              </div>
+              <div class="p-3 rounded-2xl bg-white border border-graphite/10">
+                <span class="block text-[11px] uppercase tracking-wider text-graphite/55">Posição</span>
+                <span id="modalPosition" class="font-medium text-graphite"></span>
+              </div>
+            </div>
+            <div>
+              <span class="block text-xs uppercase tracking-wider text-graphite/60 mb-2">Tamanho</span>
+              <div id="modalSizes" class="grid grid-cols-4 gap-2"></div>
+            </div>
+          </div>
+          <div class="space-y-2.5">
+            <a id="modalWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-5 rounded-full bg-garnet text-offwhite text-sm font-medium text-center hover:bg-garnetDark transition block">
+              Pedir no WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const WHATSAPP_NUMBER = '5547996412732';
+      const INITIAL_BATCH_SIZE = 24;
+      const LOAD_MORE_STEP = 24;
+
+      const CATEGORIES = [
+        'Todas',
+        'Botânica & Flores',
+        'Minimalistas',
+        'Frutas & Divertidas',
+        'Outras'
+      ];
+
+      const SIZES = ['P', 'M', 'G', 'GG'];
+
+      function makeFallbackDataUri(label, filename) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+          <rect width="600" height="750" fill="#EFEAE2"/>
+          <rect x="36" y="36" width="528" height="678" rx="28" fill="#FAF8F5" stroke="#2E4A36" stroke-opacity="0.2" stroke-width="2"/>
+          <text x="300" y="320" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#2E4A36">GARNITE STORE</text>
+          <text x="300" y="375" text-anchor="middle" font-family="Inter, sans-serif" font-size="22" fill="#1F2421">${label}</text>
+          <text x="300" y="420" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" fill="#C69C53">${filename}</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+
+      // Catálogo público carregado do catalogo-garnite.json (49 itens)
+      const CATALOG_DATA = {
+        brand: 'GARNITE STORE',
+        whatsapp: WHATSAPP_NUMBER,
+        items: [
+          { id: '01', name: 'Limões Sicilianos & Listras', file: '01-limoes.jpg', category: 'Frutas & Divertidas', color: 'Branca', position: 'Centro', price: 89.9, size: 'M' },
+          { id: '02', name: 'Cerejas com Laço', file: '02-cereja.jpg', category: 'Frutas & Divertidas', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '03', name: 'Coração Botânico', file: '03-coracao.jpg', category: 'Minimalistas', color: 'Branca', position: 'Peito', price: 79.9, size: 'P' },
+          { id: '04', name: 'Margarida Bordada', file: '04-margarida.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '05', name: 'Abelha Dourada', file: '05-abelha.jpg', category: 'Minimalistas', color: 'Branca', position: 'Peito', price: 79.9, size: 'G' },
+          { id: '06', name: 'Laço Romântico', file: '06-laco.jpg', category: 'Minimalistas', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '07', name: 'Buquê de Margaridas', file: '07-buque.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Centro', price: 89.9, size: 'M' },
+          { id: '08', name: 'Margaridinhas Off-White', file: '08-margaridinhas-off.jpg', category: 'Botânica & Flores', color: 'Off-White', position: 'Peito', price: 84.9, size: 'P' },
+          { id: '09', name: 'Ramo de Oliveira', file: '09-oliveira.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Centro', price: 89.9, size: 'G' },
+          { id: '10', name: 'Flores no Ombro', file: '10-flores-ombro.jpg', category: 'Bordado no Ombro', color: 'Branca', position: 'Ombro', price: 94.9, size: 'M' },
+          { id: '1798336045984-0-9i7tl', name: '01 limoes', file: '01-limoes.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336045986-1-wjev0', name: '02 cereja', file: '02-cereja.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336045988-2-i38cu', name: '03 coracao', file: '03-coracao.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336045991-3-y1rr5', name: '04 margarida', file: '04-margarida.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336045993-4-vflxt', name: '05 abelha', file: '05-abelha.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336045995-5-xjpp8', name: '06 laco', file: '06-laco.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336045996-6-mhi3s', name: '07 buque', file: '07-buque.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336045998-7-9qmvw', name: '08 margaridinhas off', file: '08-margaridinhas-off.jpg', category: 'Botânica & Flores', color: 'Off-White', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046000-8-kmgmg', name: '09 oliveira', file: '09-oliveira.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046002-9-g74yf', name: '10 flores ombro', file: '10-flores-ombro.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046003-10-u80z3', name: '11 lavanda', file: '11-lavanda.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046004-11-vbtcm', name: '12 cereja', file: '12-cereja.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046005-12-je6jp', name: '13 bicicleta florida', file: '13-bicicleta-florida.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046010-13-er7wb', name: '14 lebanon hanover', file: '14-lebanon-hanover.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046012-14-621qc', name: '15 radiohead', file: '15-radiohead.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046014-15-wkzab', name: '16 dio', file: '16-dio.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046015-16-esrap', name: '17 hortensia', file: '17-hortensia.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046018-17-ssu0u', name: '18 never lose yourself', file: '18-never-lose-yourself.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046021-18-33f5n', name: '19 made of courage', file: '19-made-of-courage.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046023-19-q5dvi', name: 'Abelha Preta', file: 'Abelha-Preta.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046026-20-poawd', name: 'BC Rio off', file: 'BC-Rio-off.jpg', category: 'Botânica & Flores', color: 'Off-White', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046028-21-6sxrx', name: 'Bicicleta bca', file: 'Bicicleta-bca.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046030-22-wko89', name: 'Borboleta Preta', file: 'Borboleta-Preta.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046032-23-9my3t', name: 'Cerejinha Preta', file: 'Cerejinha-Preta.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046035-24-rcmz8', name: 'Cherry Top Bca', file: 'Cherry-Top-Bca.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046036-25-ltnn3', name: 'Coração Preta', file: 'Coração-Preta.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046038-26-p8d7c', name: 'Flor1 Preta', file: 'Flor1-Preta.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046040-27-8nnjp', name: 'Gamer Preta', file: 'Gamer-Preta.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046042-28-8gaw9', name: 'Gato Bca', file: 'Gato-Bca.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046044-29-r0nb2', name: 'ITJ Rio off', file: 'ITJ-Rio-off.jpg', category: 'Botânica & Flores', color: 'Off-White', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046045-30-ruv2s', name: 'Lacinho Preta', file: 'Lacinho-Preta.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046048-31-q4fng', name: 'Laço Az', file: 'Laço-Az.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046049-32-j5wua', name: 'Laco Preta', file: 'Laco-Preta.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046051-33-soufg', name: 'Laço Prt', file: 'Laço-Prt.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046053-34-4cpmj', name: 'Lavanda Preta', file: 'Lavanda-Preta.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046055-35-sm8ty', name: 'Libelula bca', file: 'Libelula-bca.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046057-36-hkq7d', name: 'Limoes Preta', file: 'Limoes-Preta.jpg', category: 'Botânica & Flores', color: 'Branca', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046064-40-rv8el', name: 'Off Lavanda', file: 'Off-Lavanda.jpg', category: 'Botânica & Flores', color: 'Off-White', position: 'Peito', price: 79.9, size: 'M' },
+          { id: '1798336046070-43-o0kdo', name: 'Urso off', file: 'urso-off.jpg', category: 'Botânica & Flores', color: 'Off-White', position: 'Peito', price: 79.9, size: 'M' }
+        ]
+      };
+
+      const products = CATALOG_DATA.items.map(item => ({ ...item }));
+      let activeCategory = 'Todas';
+      let searchQuery = '';
+      let visibleLimit = INITIAL_BATCH_SIZE;
+      let isZoomed = false;
+
+      function formatBRL(value) {
+        return Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      }
+
+      function buildWhatsappUrl(item) {
+        const text = `Olá! Gostaria de pedir a camiseta *${item.name}* (${item.file}) — Cor: ${item.color}, Posição: ${item.position}, Tamanho: ${item.size || 'M'} (${formatBRL(item.price)}).`;
+        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+      }
+
+      function renderCategories() {
+        const nav = document.getElementById('categoryFilters');
+        nav.innerHTML = CATEGORIES.map(cat => {
+          const active = cat === activeCategory;
+          return `<button data-cat="${cat}" class="cat-btn px-4 py-1.5 rounded-full text-xs sm:text-sm whitespace-nowrap transition cursor-pointer ${
+            active
+              ? 'bg-garnet text-offwhite font-medium shadow-sm'
+              : 'bg-white text-graphite/75 border border-graphite/15 hover:border-garnet'
+          }">${cat}</button>`;
+        }).join('');
+
+        nav.querySelectorAll('.cat-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.dataset.cat;
+            visibleLimit = INITIAL_BATCH_SIZE;
+            renderCategories();
+            renderCatalog();
+          });
+        });
+      }
+
+      function getFilteredProducts() {
+        const q = searchQuery.trim().toLowerCase();
+        return products.filter(item => {
+          const matchCat = activeCategory === 'Todas' || item.category === activeCategory;
+          const matchSearch =
+            !q ||
+            item.name.toLowerCase().includes(q) ||
+            item.category.toLowerCase().includes(q) ||
+            item.color.toLowerCase().includes(q) ||
+            item.position.toLowerCase().includes(q) ||
+            item.file.toLowerCase().includes(q);
+          return matchCat && matchSearch;
+        });
+      }
+
+      function renderCatalog() {
+        const grid = document.getElementById('catalogGrid');
+        const empty = document.getElementById('emptyState');
+        const pagination = document.getElementById('paginationControls');
+        const filtered = getFilteredProducts();
+        const visibleItems = filtered.slice(0, visibleLimit);
+
+        document.getElementById('itemCounter').textContent =
+          `Mostrando ${visibleItems.length} de ${filtered.length} camisetas`;
+        document.getElementById('statCatalogCount').textContent = products.length;
+
+        if (!filtered.length) {
+          grid.innerHTML = '';
+          pagination.classList.add('hidden');
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        grid.innerHTML = visibleItems.map(item => {
+          const fallback = makeFallbackDataUri(item.name, item.file);
+          return `
+            <article class="product-card bg-white rounded-3xl border border-graphite/10 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+              <div class="relative aspect-[3/4] bg-sand overflow-hidden cursor-pointer" data-open-detail="${item.id}">
+                <img
+                  src="${item.file}"
+                  alt="${item.name}"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.onerror=null;this.src='${fallback}';"
+                  class="product-img w-full h-full object-cover"
+                />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-offwhite/90 backdrop-blur text-[11px] font-medium text-garnet">
+                  ${item.category}
+                </span>
+              </div>
+
+              <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <h2 class="font-serif text-xl text-graphite font-semibold leading-snug">${item.name}</h2>
+                    <span class="text-sm font-semibold text-garnet shrink-0">${formatBRL(item.price)}</span>
+                  </div>
+                  <div class="mt-2 flex flex-wrap gap-1.5 text-[11px] text-graphite/70">
+                    <span class="px-2 py-0.5 rounded-md bg-offwhite border border-graphite/10">Cor: ${item.color}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-offwhite border border-graphite/10">Posição: ${item.position}</span>
+                  </div>
+                </div>
+
+                <div class="space-y-3">
+                  <div class="flex items-center gap-1.5" role="group" aria-label="Tamanho">
+                    ${SIZES.map(sz => `
+                      <button
+                        type="button"
+                        data-size-id="${item.id}"
+                        data-size="${sz}"
+                        class="size-btn flex-1 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
+                          (item.size || 'M') === sz
+                            ? 'bg-garnet text-offwhite border-garnet'
+                            : 'bg-offwhite text-graphite/75 border-graphite/15 hover:border-garnet'
+                        }"
+                      >${sz}</button>
+                    `).join('')}
+                  </div>
+
+                  <a
+                    href="${buildWhatsappUrl(item)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full py-2.5 px-4 rounded-full bg-graphite text-offwhite text-xs sm:text-sm font-medium text-center hover:bg-garnet transition block"
+                  >
+                    Pedir no WhatsApp
+                  </a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        if (filtered.length > visibleItems.length) {
+          const remaining = filtered.length - visibleItems.length;
+          document.getElementById('loadMoreBtn').textContent = `Carregar mais camisetas (${remaining} restantes)`;
+          pagination.classList.remove('hidden');
+        } else {
+          pagination.classList.add('hidden');
+        }
+
+        grid.querySelectorAll('.size-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = products.find(p => p.id === btn.dataset.sizeId);
+            if (!item) return;
+            item.size = btn.dataset.size;
+            renderCatalog();
+          });
+        });
+
+        grid.querySelectorAll('[data-open-detail]').forEach(el => {
+          el.addEventListener('click', () => openDetailModal(el.dataset.openDetail));
+        });
+      }
+
+      function setModalZoom(zoomed) {
+        isZoomed = Boolean(zoomed);
+        const img = document.getElementById('modalImg');
+        const btn = document.getElementById('toggleZoomBtn');
+        if (!img || !btn) return;
+        img.classList.toggle('zoom-active', isZoomed);
+        btn.textContent = isZoomed ? 'Reduzir' : 'Zoom';
+      }
+
+      function toggleModalZoom() {
+        setModalZoom(!isZoomed);
+      }
+
+      function openDetailModal(id) {
+        const item = products.find(p => p.id === id);
+        if (!item) return;
+        setModalZoom(false);
+
+        const img = document.getElementById('modalImg');
+        const fallback = makeFallbackDataUri(item.name, item.file);
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = fallback;
+        };
+        img.src = item.file;
+        img.alt = item.name;
+
+        document.getElementById('modalCategory').textContent = item.category;
+        document.getElementById('modalTitle').textContent = item.name;
+        document.getElementById('modalPrice').textContent = formatBRL(item.price);
+        document.getElementById('modalFile').textContent = item.file;
+        document.getElementById('modalColor').textContent = item.color;
+        document.getElementById('modalPosition').textContent = item.position;
+        document.getElementById('modalWhatsappBtn').href = buildWhatsappUrl(item);
+
+        const sizesEl = document.getElementById('modalSizes');
+        sizesEl.innerHTML = SIZES.map(sz => `
+          <button
+            type="button"
+            data-modal-size="${sz}"
+            class="py-2 rounded-xl text-xs font-medium border transition cursor-pointer ${
+              (item.size || 'M') === sz
+                ? 'bg-garnet text-offwhite border-garnet'
+                : 'bg-white text-graphite/75 border-graphite/15 hover:border-garnet'
+            }"
+          >${sz}</button>
+        `).join('');
+
+        sizesEl.querySelectorAll('[data-modal-size]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            item.size = btn.dataset.modalSize;
+            renderCatalog();
+            openDetailModal(item.id);
+          });
+        });
+
+        document.getElementById('detailModal').classList.remove('hidden');
+      }
+
+      document.getElementById('yearNow').textContent = new Date().getFullYear();
+      document.getElementById('searchInput').addEventListener('input', e => {
+        searchQuery = e.target.value;
+        visibleLimit = INITIAL_BATCH_SIZE;
+        renderCatalog();
+      });
+      document.getElementById('loadMoreBtn').addEventListener('click', () => {
+        visibleLimit += LOAD_MORE_STEP;
+        renderCatalog();
+      });
+      document.getElementById('showAllBtn').addEventListener('click', () => {
+        visibleLimit = Infinity;
+        renderCatalog();
+      });
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        activeCategory = 'Todas';
+        searchQuery = '';
+        visibleLimit = INITIAL_BATCH_SIZE;
+        document.getElementById('searchInput').value = '';
+        renderCategories();
+        renderCatalog();
+      });
+
+      document.getElementById('closeDetailModal').addEventListener('click', () => {
+        setModalZoom(false);
+        document.getElementById('detailModal').classList.add('hidden');
+      });
+      document.getElementById('modalImg').addEventListener('click', toggleModalZoom);
+      document.getElementById('toggleZoomBtn').addEventListener('click', toggleModalZoom);
+
+      renderCategories();
+      renderCatalog();
+    })();
+  </script>
+</body>
+</html>
